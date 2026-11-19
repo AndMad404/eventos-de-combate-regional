@@ -2,14 +2,13 @@
 
 ## Tecnologias e interfaz
 
-React 18, TypeScript, Vite y Tailwind 4, siguiendo la base de la Federacion.
+React 18, TypeScript, Vite y Tailwind 4.
 Node.js conserva la API y `sharp` el procesamiento de imagenes. React permite
 leer la carpeta, revisar texto e imagen y publicar esa misma vista previa.
-Esta primera interfaz utiliza controles nativos; no incluye un diseño visual
-personalizado ni una validacion visual completada.
+La interfaz utiliza controles nativos.
 
 Para desarrollo, ejecutar la API con `npm start` y la interfaz en otra terminal
-con `npm run dev`. Ambos procesos necesitan el mismo `PUBLISH_API_KEY` en el
+con `npm run dev`. Ambos procesos necesitan el mismo `COPPER_TIDE` en el
 entorno del servidor. Vite lo agrega al proxy local `/api`; no lo incorpora al
 JavaScript del navegador. Nunca usar prefijos `VITE_` para secretos de Google,
 Meta o del servidor. `npm run build` comprueba TypeScript y genera `dist/`.
@@ -24,23 +23,15 @@ Convierte el texto de un TXT o Google Doc y una imagen de una carpeta de Drive
 en un post de Instagram. Lee ambos archivos en cada ejecucion y sustituye
 `#EventoExterno` por `#TestDeAPI` solamente en la salida. No modifica Drive.
 
-## Estado de esta entrega
-
-Repositorio independiente preparado localmente. La creacion en GitHub fue
-impedida por una politica administrada de acceso al navegador; no se ha creado
-el remoto, cargado secrets, ejecutado Actions ni publicado un post.
-El modulo procede del incremento de Federacion; no requiere el sitio web.
-
 ## GitHub Actions
 
-Crear el repositorio **privado** `Centrificador` y subir este directorio completo,
-incluida `.github`. En Settings > Secrets and variables > Actions guardar:
+En el repositorio del producto, En Settings > Secrets and variables > Actions guardar:
 
 | Secrets                  | Uso                                                                |
 | ------------------------ | ------------------------------------------------------------------ |
-| `INSTAGRAM_ACCESS_TOKEN` | Token de Meta; nunca copiarlo al codigo, README o logs             |
-| `GOOGLE_ACCESS_TOKEN`    | OAuth con lectura de Drive y Docs                                  |
-| `PUBLISH_API_KEY`        | Secreto aleatorio de al menos 32 caracteres para el servidor local |
+| `LANTERN_RELAY`          | Token de Meta; nunca copiarlo al codigo, README o logs             |
+| `AMBER_HARBOR`           | OAuth con lectura de Drive y Docs                                  |
+| `COPPER_TIDE`            | Secreto aleatorio de al menos 32 caracteres para el servidor local |
 
 | Variables                 | Uso                                                              |
 | ------------------------- | ---------------------------------------------------------------- |
@@ -52,6 +43,10 @@ incluida `.github`. En Settings > Secrets and variables > Actions guardar:
 | `CENTRIFICADOR_STATE_DIR` | Directorio absoluto privado y persistente, fuera del checkout    |
 | `PORT`                    | Puerto local opcional, por defecto 8787                          |
 
+En GitHub Actions los secrets y variables se guardan en Settings > Secrets and
+variables > Actions. En local van en `.env`, ignorado por git, pero solo Vite lo
+carga automaticamente: para la API usar `node --env-file=.env scripts/instagram/api.mjs`.
+
 El workflow **Verify** usa un runner de GitHub y datos ficticios. El workflow
 **Instagram** se inicia manualmente con `preview` o `publish`, solo desde la
 rama predeterminada. No publica al subir cambios ni instala una programacion.
@@ -62,30 +57,18 @@ aprobacion de un preview de una ejecucion anterior.
 
 La publicacion requiere un runner Linux propio con etiquetas `self-hosted`,
 `linux`, `centrificador`, almacenamiento persistente y un proxy HTTPS existente
-hacia `127.0.0.1:8787/media/*`. Esta infraestructura no esta desplegada. No basta
+hacia `127.0.0.1:8787/media/*`. Verificar esa infraestructura antes de publicar. No basta
 con guardar el token para que el workflow publique. El uso de ese runner conserva
 el registro que impide duplicados entre ejecuciones y permite servir la imagen
 privada a Meta mientras se procesa el post. No habilitar este runner para codigo
 de terceros ni pull requests; la verificacion usa runners separados de GitHub.
 
-En la app mostrada por el propietario, Meta indica inicio de sesion unificado
-y configuracion SUAT. Falta verificar el host, la cuenta y los permisos efectivos
-del token antes de ejecutar `publish`. El codigo no implementa el alta OAuth ni
-renovacion automatica de tokens.
+El codigo no implementa el alta OAuth ni la renovacion automatica de tokens.
 
 ## Verificacion local
 
-Node.js 22 o superior. Instalar dependencias con `npm install` y ejecutar
-`npm test`. `sharp` esta fijado a 0.35.5; falta generar y revisar un lockfile
-cuando la instalacion de dependencias este disponible.
-
-La ejecucion previa aprobo cuatro pruebas de contenido/proveedores. Dos pruebas
-HTTP quedaron impedidas por `EACCES` en el entorno del agente y siguen pendientes;
-no se sustituyeron ni debilitaron. Actions tampoco se ha ejecutado.
-
-La incorporacion de React tiene formato verificado, pero la compilacion y la
-comprobacion de tipos siguen pendientes: el entorno denego crear el enlace a
-las dependencias locales y no existe una instalacion propia en este checkout.
-El frontend tampoco tiene una comprobacion visual o de navegacion completada.
+Node.js 22 o superior. Instalar dependencias con `npm ci`, ejecutar
+`npm test` y `npm run build`. Las pruebas usan datos ficticios.
+Una verificacion local no acredita permisos ni publicaciones en Instagram.
 
 [Contrato y funcionamiento de la API](scripts/instagram/README.md).

@@ -30,9 +30,9 @@ jobs:
         run: npm run action
         env:
           ACTION_MODE: ${{ inputs.mode }}
-          GOOGLE_ACCESS_TOKEN: ${{ secrets.GOOGLE_ACCESS_TOKEN }}
-          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
-          PUBLISH_API_KEY: ${{ secrets.PUBLISH_API_KEY }}
+          AMBER_HARBOR: ${{ secrets.AMBER_HARBOR }}
+          LANTERN_RELAY: ${{ secrets.LANTERN_RELAY }}
+          COPPER_TIDE: ${{ secrets.COPPER_TIDE }}
           DRIVE_FOLDER_ID: ${{ vars.DRIVE_FOLDER_ID }}
           INSTAGRAM_ACCOUNT_ID: ${{ vars.INSTAGRAM_ACCOUNT_ID }}
           META_API_VERSION: ${{ vars.META_API_VERSION }}

@@ -27,7 +27,7 @@ try {
     );
   }
   const accountId = required("INSTAGRAM_ACCOUNT_ID");
-  const apiKey = required("PUBLISH_API_KEY");
+  const apiKey = required("COPPER_TIDE");
   const publicOrigin =
     mode === "publish" ? required("PUBLIC_ORIGIN") : undefined;
   const port = Number(process.env.PORT || 8787);
@@ -36,14 +36,14 @@ try {
   const instagram =
     mode === "publish"
       ? instagramClient({
-          token: required("INSTAGRAM_ACCESS_TOKEN"),
+          token: required("LANTERN_RELAY"),
           accountId,
           version: required("META_API_VERSION"),
           host: required("META_GRAPH_HOST"),
         })
       : null;
   server = createApi({
-    drive: driveClient(required("GOOGLE_ACCESS_TOKEN")),
+    drive: driveClient(required("AMBER_HARBOR")),
     instagram,
     folderId: required("DRIVE_FOLDER_ID"),
     accountId,

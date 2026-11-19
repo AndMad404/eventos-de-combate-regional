@@ -1,7 +1,7 @@
 # Drive to Instagram API
 
 Local Node.js API for one image post, isolated from the website build. Requires
-Node 22+ and the repository dependencies (`pnpm install`). No new dependencies.
+Node 22+ and the repository dependencies (`npm ci`). No new dependencies.
 The operator triggers detection with POST `/preview`; no unattended watcher is
 installed. Each preview reads the configured Drive folder again.
 
@@ -9,17 +9,17 @@ installed. Each preview reads the configured Drive folder again.
 
 Supply environment variables through a secret manager or an ignored local env
 file. Never put tokens, personal Drive IDs, captions or photographs in Git.
-The Codex Drive connector's authentication is not available to this process.
+Supply credentials directly to the runtime environment.
 
 | Variable                 | Value                                                                                     |
 | ------------------------ | ----------------------------------------------------------------------------------------- |
 | `DRIVE_FOLDER_ID`        | ID of the input folder, not its display name                                              |
-| `GOOGLE_ACCESS_TOKEN`    | OAuth token with read access to Drive and Google Docs                                     |
+| `AMBER_HARBOR`           | OAuth token with read access to Drive and Google Docs                                     |
 | `INSTAGRAM_ACCOUNT_ID`   | Numeric ID of the target professional account                                             |
-| `INSTAGRAM_ACCESS_TOKEN` | Token authorized for content publishing                                                   |
+| `LANTERN_RELAY`          | Token authorized for content publishing                                                   |
 | `META_API_VERSION`       | Explicit supported Graph version, e.g. `v25.0`; verify in your Meta app                   |
 | `META_GRAPH_HOST`        | `graph.instagram.com` (Instagram Login, default) or `graph.facebook.com` (Facebook Login) |
-| `PUBLISH_API_KEY`        | Random secret of at least 32 characters for this local API                                |
+| `COPPER_TIDE`            | Random secret of at least 32 characters for this local API                                |
 | `PUBLIC_ORIGIN`          | Public HTTPS origin routing `/media/*` to this server                                     |
 | `PORT`                   | Optional local port; default 8787                                                         |
 
@@ -51,7 +51,7 @@ that hour. Configure the proxy not to retain media URLs in access logs.
 
 1. Put exactly one TXT or Google Doc and one JPEG/PNG/WebP in the folder.
    Multiple candidates stop detection rather than picking arbitrary files.
-2. POST `/preview` with `Authorization: Bearer <PUBLISH_API_KEY>`.
+2. POST `/preview` with `Authorization: Bearer <COPPER_TIDE>`.
    Review `caption`, `sources`, `accountId`, and the returned `imagePath`.
 3. POST `/publish/<previewId>` with the same Authorization header to publish
    that exact snapshot. Publication is never triggered by GET or preview.

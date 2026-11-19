@@ -9,6 +9,9 @@ export default defineConfig(({ mode }) => {
     throw new Error("Invalid backend PORT");
   }
   const target = `http://127.0.0.1:${port}`;
+  const apiHeaders: Record<string, string> = env.COPPER_TIDE
+    ? { Authorization: `Bearer ${env.COPPER_TIDE}` }
+    : {};
   return {
     plugins: [react(), tailwindcss()],
     server: {
@@ -17,9 +20,7 @@ export default defineConfig(({ mode }) => {
         "/api": {
           target,
           rewrite: (url) => url.replace(/^\/api/, ""),
-          headers: env.PUBLISH_API_KEY
-            ? { Authorization: `Bearer ${env.PUBLISH_API_KEY}` }
-            : {},
+          headers: apiHeaders,
         },
         "/media": { target },
       },

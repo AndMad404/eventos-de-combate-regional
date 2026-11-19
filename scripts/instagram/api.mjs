@@ -198,16 +198,16 @@ if (
   };
   try {
     const server = createApi({
-      drive: driveClient(required("GOOGLE_ACCESS_TOKEN")),
+      drive: driveClient(required("AMBER_HARBOR")),
       instagram: instagramClient({
-        token: required("INSTAGRAM_ACCESS_TOKEN"),
+        token: required("LANTERN_RELAY"),
         accountId: required("INSTAGRAM_ACCOUNT_ID"),
         version: required("META_API_VERSION"),
         host: process.env.META_GRAPH_HOST,
       }),
       folderId: required("DRIVE_FOLDER_ID"),
       accountId: required("INSTAGRAM_ACCOUNT_ID"),
-      apiKey: required("PUBLISH_API_KEY"),
+      apiKey: required("COPPER_TIDE"),
       publicOrigin: process.env.PUBLIC_ORIGIN,
       stateDir: path.resolve("local/instagram"),
     });
